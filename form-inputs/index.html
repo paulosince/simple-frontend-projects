@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inputs Acessíveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="page-header">
+      <h1 class="page-title">Campos de Formulário</h1>
+      <p class="page-desc">Campos acessíveis com label flutuante, contador e validação</p>
+    </div>
+
+    <form id="demo-form" novalidate>
+
+      <!-- TEXTO (varchar / char) -->
+      <div class="field" data-type="text" data-required="true">
+        <div class="field-control">
+          <input
+            type="text"
+            id="f-nome"
+            class="field-input"
+            placeholder=" "
+            maxlength="80"
+            autocomplete="off"
+            aria-required="true"
+            aria-describedby="f-nome-error"
+          />
+          <label for="f-nome" class="field-label">Nome completo</label>
+        </div>
+        <div class="field-footer">
+          <span id="f-nome-error" class="field-error" role="alert"></span>
+          <span class="field-counter" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- INTEIRO (int / bigint) -->
+      <div class="field" data-type="integer" data-required="true" data-min="0" data-max="150">
+        <div class="field-control">
+          <input
+            type="number"
+            id="f-idade"
+            class="field-input"
+            placeholder=" "
+            step="1"
+            min="0"
+            max="150"
+            aria-required="true"
+            aria-describedby="f-idade-error"
+          />
+          <label for="f-idade" class="field-label">Idade</label>
+        </div>
+        <div class="field-footer">
+          <span id="f-idade-error" class="field-error" role="alert"></span>
+        </div>
+      </div>
+
+      <!-- DECIMAL (float / numeric / decimal) -->
+      <div class="field" data-type="float" data-min="0">
+        <div class="field-control">
+          <input
+            type="number"
+            id="f-preco"
+            class="field-input"
+            placeholder=" "
+            step="any"
+            min="0"
+            aria-describedby="f-preco-error"
+          />
+          <label for="f-preco" class="field-label">Preço (R$)</label>
+        </div>
+        <div class="field-footer">
+          <span id="f-preco-error" class="field-error" role="alert"></span>
+        </div>
+      </div>
+
+      <!-- DATA (date) -->
+      <div class="field" data-type="date" data-required="true">
+        <div class="field-control">
+          <input
+            type="date"
+            id="f-nasc"
+            class="field-input"
+            aria-required="true"
+            aria-describedby="f-nasc-error"
+          />
+          <label for="f-nasc" class="field-label">Data de nascimento</label>
+        </div>
+        <div class="field-footer">
+          <span id="f-nasc-error" class="field-error" role="alert"></span>
+        </div>
+      </div>
+
+      <!-- TEXTO LONGO (text / clob) -->
+      <div class="field" data-type="textarea">
+        <div class="field-control">
+          <textarea
+            id="f-bio"
+            class="field-input field-textarea"
+            placeholder=" "
+            maxlength="300"
+            rows="4"
+            aria-describedby="f-bio-error"
+          ></textarea>
+          <label for="f-bio" class="field-label">Biografia</label>
+        </div>
+        <div class="field-footer">
+          <span id="f-bio-error" class="field-error" role="alert"></span>
+          <span class="field-counter" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- BOOLEANO (bool / tinyint) -->
+      <div class="field" data-type="boolean">
+        <label class="toggle-row" for="f-ativo">
+          <div class="toggle-meta">
+            <span class="toggle-title">Ativo</span>
+            <span class="toggle-desc">Registro visível no sistema</span>
+          </div>
+          <span class="toggle-wrap">
+            <input type="checkbox" id="f-ativo" class="toggle-input" />
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-thumb"></span>
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <!-- SELECT (enum / FK) -->
+      <div class="field" data-type="select" data-required="true">
+        <div class="field-control">
+          <select
+            id="f-status"
+            class="field-input field-select"
+            aria-required="true"
+            aria-describedby="f-status-error"
+          >
+            <option value=""></option>
+            <option value="active">Ativo</option>
+            <option value="inactive">Inativo</option>
+            <option value="pending">Pendente</option>
+            <option value="draft">Rascunho</option>
+          </select>
+          <label for="f-status" class="field-label">Status</label>
+          <span class="select-arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+              stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 6 8 10 12 6"></polyline>
+            </svg>
+          </span>
+        </div>
+        <div class="field-footer">
+          <span id="f-status-error" class="field-error" role="alert"></span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-submit">Salvar registro</button>
+      </div>
+
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
